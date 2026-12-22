@@ -43,7 +43,7 @@ const Navbar = () => {
               <NavigationMenu>
                 <NavigationMenuList className="gap-1">
                   <NavigationMenuItem>
-                    <NavigationMenuTrigger className="bg-transparent hover:bg-primary/5 font-bold px-5 h-10 rounded-xl transition-colors">Solutions</NavigationMenuTrigger>
+                    <NavigationMenuTrigger className="bg-transparent hover:bg-primary/5 font-bold px-5 h-10 rounded-xl transition-colors">I Am</NavigationMenuTrigger>
                     <NavigationMenuContent>
                       <ul className="grid w-[400px] gap-3 p-6 md:w-[600px] md:grid-cols-2 bg-white/95 backdrop-blur-2xl border-white/20 shadow-2xl rounded-3xl">
                         <ListItem title="For Employers" href="#employers" icon={Building2}>

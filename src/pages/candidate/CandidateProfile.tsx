@@ -72,7 +72,6 @@ export default function CandidateProfile() {
     designation: 'sse',
     currentPay: '25,00,000 INR',
     noticePeriod: '30',
-    city: 'bangalore',
     primarySkill: 'react',
     mobile: '+91 9876543210',
     email: 'rahul.sharma@example.com',

@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ChevronRight, Play, Users, ShieldCheck, Zap } from "lucide-react";
+import { ChevronRight, Play, Users, ShieldCheck, Zap, CheckCircle2, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Hero = () => {
@@ -40,7 +40,7 @@ const Hero = () => {
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="h-14 px-8 text-lg bg-primary hover:bg-primary/90 text-white font-bold shadow-xl shadow-primary/20">
-                Start Hiring Now
+                Register Now
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
               <Button size="lg" variant="outline" className="h-14 px-8 text-lg border-2 font-bold">
@@ -91,77 +91,79 @@ const Hero = () => {
                   <div className="w-3 h-3 rounded-full bg-[#27C93F] opacity-90 shadow-sm" />
                 </div>
                 <div className="absolute left-1/2 -translate-x-1/2">
-                  <span className="text-xs font-bold text-foreground/60 tracking-tight">Interview Dashboard / Engineering Lead</span>
+                  <span className="text-xs font-bold text-foreground/60 tracking-tight">IAmInterviewed / Platform Stats</span>
                 </div>
                 <div className="w-12" /> {/* Spacer to balance dots */}
               </div>
 
               {/* Dashboard Content */}
               <div className="flex-grow flex flex-col">
-                {/* Mock Search Bar */}
-                <div className="relative mb-6">
-                  <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-                    <span className="text-muted-foreground/40 text-xs">🔍</span>
+                {/* Featured Stat (full width) */}
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="relative rounded-2xl bg-white border-2 border-primary shadow-lg ring-4 ring-primary/5 p-6 flex items-center justify-between gap-6 overflow-hidden cursor-default"
+                >
+                  <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-bl-full pointer-events-none" />
+                  <div className="relative min-w-0">
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center text-white shadow-sm shrink-0">
+                        <CheckCircle2 className="w-4 h-4" />
+                      </div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">Completed Interviews</span>
+                    </div>
+                    <h4 className="text-4xl sm:text-5xl font-black font-heading tracking-tight text-foreground">
+                      5,80,000<span className="text-primary">+</span>
+                    </h4>
                   </div>
-                  <div className="w-full h-9 bg-secondary/30 rounded-lg border border-border/20 px-9 flex items-center">
-                    <span className="text-xs text-muted-foreground/50">Search candidates or roles...</span>
-                  </div>
-                </div>
 
-                {/* Candidate List */}
-                <div className="space-y-3">
+                  {/* Decorative growth bars */}
+                  <div className="relative hidden sm:flex items-end gap-1.5 h-20 shrink-0">
+                    {[30, 42, 38, 55, 62, 70, 85, 100].map((h, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ height: 0 }}
+                        animate={{ height: `${h}%` }}
+                        transition={{ delay: 0.6 + i * 0.06, duration: 0.5 }}
+                        className={cn("w-3 rounded-t-md", i === 7 ? "bg-primary" : "bg-primary/20")}
+                      />
+                    ))}
+                  </div>
+                </motion.div>
+
+                {/* Secondary Stats (two columns) */}
+                <div className="grid grid-cols-2 gap-4 mt-4">
                   {[
-                    { name: "Alex Rivera", role: "Sr. Frontend Lead", score: "9.4", status: "Accepted", color: "bg-emerald-500", initials: "AR", active: true },
-                    { name: "Sophia Chen", role: "System Architect", score: "8.8", status: "In Review", color: "bg-amber-500", initials: "SC" },
-                    { name: "Marcus Thorne", role: "Fullstack Engineer", score: "9.1", status: "Technical", color: "bg-indigo-500", initials: "MT" },
-                  ].map((candidate, i) => (
-                    <motion.div 
-                      key={candidate.name}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.4 + (i * 0.1) }}
-                      className={cn(
-                        "group h-16 rounded-xl flex items-center px-4 gap-4 transition-all duration-300 cursor-default",
-                        candidate.active 
-                          ? "bg-white border-2 border-primary shadow-lg scale-[1.02] ring-4 ring-primary/5" 
-                          : "bg-secondary/40 hover:bg-secondary/60 hover:translate-x-1"
-                      )}
+                    { label: "Companies Registered", value: "370", icon: Building2, color: "bg-amber-500", tint: "bg-amber-500/10" },
+                    { label: "Interviewers", value: "3,200", icon: Users, color: "bg-indigo-500", tint: "bg-indigo-500/10" },
+                  ].map((stat, i) => (
+                    <motion.div
+                      key={stat.label}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.5 + i * 0.1 }}
+                      className="relative rounded-2xl bg-secondary/40 hover:bg-secondary/60 hover:-translate-y-1 transition-all duration-300 p-5 overflow-hidden cursor-default"
                     >
-                      <div className={cn(
-                        "w-10 h-10 rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow-sm",
-                        candidate.color
-                      )}>
-                        {candidate.initials}
+                      <div className={cn("absolute -bottom-6 -right-6 w-20 h-20 rounded-full pointer-events-none", stat.tint)} />
+                      <div className={cn("relative w-10 h-10 rounded-full flex items-center justify-center text-white shadow-sm mb-4", stat.color)}>
+                        <stat.icon className="w-5 h-5" />
                       </div>
-                      
-                      <div className="flex-grow min-w-0">
-                        <div className="flex justify-between items-center mb-0.5">
-                          <h4 className="text-sm font-bold truncate pr-2">{candidate.name}</h4>
-                          <span className="text-[10px] font-black text-primary bg-primary/5 px-2 py-0.5 rounded-full">{candidate.score}</span>
-                        </div>
-                        <p className="text-[10px] text-muted-foreground font-medium truncate uppercase tracking-tighter opacity-70">
-                          {candidate.role}
-                        </p>
-                      </div>
-
-                      <div className={cn(
-                        "px-2.5 py-1 rounded-md text-[9px] font-black uppercase tracking-widest hidden sm:block",
-                        candidate.active ? "bg-primary text-white" : "bg-muted text-muted-foreground"
-                      )}>
-                        {candidate.status}
-                      </div>
+                      <h4 className="relative text-3xl font-black font-heading tracking-tight text-foreground">
+                        {stat.value}<span className="text-primary">+</span>
+                      </h4>
+                      <p className="relative text-[11px] font-bold uppercase tracking-wider text-muted-foreground mt-1">
+                        {stat.label}
+                      </p>
                     </motion.div>
                   ))}
                 </div>
 
-                {/* Bottom Stats Summary */}
+                {/* Bottom Summary */}
                 <div className="mt-auto pt-6 border-t border-border/40">
-                  <div className="flex justify-between items-center text-[10px]">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      <span className="font-bold text-muted-foreground">3 Sessions Active</span>
-                    </div>
-                    <span className="font-black text-primary hover:underline cursor-pointer">View All Sessions</span>
+                  <div className="flex items-center gap-2 text-[10px]">
+                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="font-bold text-muted-foreground">Trusted by companies and experts across the industry</span>
                   </div>
                 </div>
               </div>

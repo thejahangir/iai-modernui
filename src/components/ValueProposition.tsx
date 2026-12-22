@@ -6,7 +6,7 @@ const ValueProposition = () => {
   const values = [
     {
       icon: Clock,
-      title: "Faster Hiring",
+      title: "Faster Hiring Solutions",
       desc: "Reduce your time-to-hire by 50% with on-demand expert interviews that fit your schedule.",
       gradient: "from-blue-500/20 to-blue-600/10 text-blue-600",
       accent: "bg-blue-500"
