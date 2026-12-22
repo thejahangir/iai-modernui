@@ -13,6 +13,7 @@ const solutionLinks = [
 
 const companyLinks = [
   { label: "About Us", to: "/about" },
+  { label: "Testimonials", to: "/testimonials" },
   { label: "Careers", to: "/careers" },
   { label: "Blog & News", to: "/blog" },
   { label: "FAQ", to: "/faq" },

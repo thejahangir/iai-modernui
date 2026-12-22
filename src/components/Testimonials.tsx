@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState, type KeyboardEvent } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ArrowLeft, ArrowRight, BadgeCheck, Pause, Play, Quote, Star } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BadgeCheck, Pause, Play, Quote, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import avatar1 from "../assets/testimonials/avatar-client-1.png";
 import avatar2 from "../assets/testimonials/avatar-client-2.png";
@@ -199,6 +200,15 @@ const Testimonials = () => {
                 {String(total).padStart(2, "0")}
               </span>
             </div>
+
+            {/* More testimonials */}
+            <Link
+              to="/testimonials"
+              className="group mt-8 inline-flex items-center gap-2 px-5 h-11 rounded-xl bg-primary/10 text-primary text-sm font-bold border border-primary/20 hover:bg-primary hover:text-white hover:shadow-lg hover:shadow-primary/20 transition-all"
+            >
+              More Testimonials
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </motion.div>
 
           {/* Right: slide deck */}

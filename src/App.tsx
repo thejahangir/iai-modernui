@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
+import BackToTop from "./components/BackToTop";
 import LandingPage from "./pages/LandingPage";
 import AboutUs from "./pages/AboutUs";
+import TestimonialsPage from "./pages/TestimonialsPage";
 import Careers from "./pages/Careers";
 import BlogNews from "./pages/BlogNews";
 import FAQ from "./pages/FAQ";
@@ -118,9 +120,11 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <BackToTop />
       <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/about" element={<AboutUs />} />
+          <Route path="/testimonials" element={<TestimonialsPage />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/blog" element={<BlogNews />} />
           <Route path="/faq" element={<FAQ />} />
