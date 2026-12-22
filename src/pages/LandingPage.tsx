@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
 import Navbar from "../components/Navbar";
@@ -11,8 +12,10 @@ import Testimonials from "../components/Testimonials";
 import Footer from "../components/Footer";
 
 const CTASection = () => {
+  const navigate = useNavigate();
+
   return (
-    <section className="py-24">
+    <section id="pricing" className="py-24 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           initial={{ opacity: 0, y: 40 }}
@@ -32,11 +35,11 @@ const CTASection = () => {
               Join hundreds of companies that trust IamInterviewed to find and hire top technical talent with confidence.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Button size="lg" className="h-16 px-10 text-xl bg-white text-primary hover:bg-white/90 font-bold shadow-2xl">
+              <Button size="lg" onClick={() => navigate('/register')} className="h-16 px-10 text-xl bg-white text-primary hover:bg-white/90 font-bold shadow-2xl">
                 Get Started Now
                 <ChevronRight className="ml-2 w-6 h-6" />
               </Button>
-              <Button size="lg" variant="outline" className="h-16 px-10 text-xl border-2 border-white/30 text-white font-bold hover:bg-white/10">
+              <Button size="lg" variant="outline" onClick={() => navigate('/contact')} className="h-16 px-10 text-xl border-2 border-white/30 bg-transparent text-white font-bold hover:bg-white/10 hover:text-white dark:bg-transparent dark:border-white/30 dark:hover:bg-white/10">
                 Contact Sales
               </Button>
             </div>

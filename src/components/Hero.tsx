@@ -1,12 +1,26 @@
-import { motion } from "motion/react";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ChevronRight, Play, Users, ShieldCheck, Zap, CheckCircle2, Building2 } from "lucide-react";
+import { ChevronRight, Play, Users, ShieldCheck, Zap, CheckCircle2, Building2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import demoVideo from "../assets/video/IamInterviewed_30s.mp4";
 
 const Hero = () => {
+  const [showDemoModal, setShowDemoModal] = useState(false);
+
+  useEffect(() => {
+    if (!showDemoModal) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowDemoModal(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showDemoModal]);
+
   return (
-    <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+    <>
+      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
       {/* Background Elements */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10">
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 rounded-full blur-[140px] animate-pulse-slow" />
@@ -43,7 +57,7 @@ const Hero = () => {
                 Register Now
                 <ChevronRight className="ml-2 w-5 h-5" />
               </Button>
-              <Button size="lg" variant="outline" className="h-14 px-8 text-lg border-2 font-bold">
+              <Button size="lg" variant="outline" onClick={() => setShowDemoModal(true)} className="h-14 px-8 text-lg border-2 font-bold">
                 <Play className="mr-2 w-5 h-5 fill-current" />
                 Watch Demo
               </Button>
@@ -190,6 +204,56 @@ const Hero = () => {
         </div>
       </div>
     </section>
+
+      <AnimatePresence>
+        {showDemoModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowDemoModal(false)}
+            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-label="IamInterviewed Platform Demo Video"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-4xl rounded-[2rem] bg-white/95 backdrop-blur-xl border border-white/50 shadow-2xl overflow-hidden p-4 sm:p-6"
+            >
+              <div className="flex items-center justify-between gap-4 pb-4 px-1">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                    <Play className="w-4 h-4 fill-current" />
+                  </div>
+                  <h3 className="text-base sm:text-lg font-extrabold font-heading text-foreground">
+                    IamInterviewed Platform Demo
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setShowDemoModal(false)}
+                  aria-label="Close demo video"
+                  className="w-9 h-9 rounded-xl bg-secondary hover:bg-secondary/80 flex items-center justify-center text-foreground transition-colors"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+              <video
+                src={demoVideo}
+                controls
+                autoPlay
+                playsInline
+                className="w-full aspect-video rounded-2xl bg-black"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

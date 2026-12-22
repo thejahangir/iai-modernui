@@ -1,6 +1,23 @@
 import { motion } from "motion/react";
-import { Facebook, Twitter, Linkedin, Instagram, Github, Mail, Phone, MapPin } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Facebook, Twitter, Linkedin, Instagram, Github, Mail, MapPin } from "lucide-react";
 import logo from "../assets/ing/Logo-IAmInterviewed-Trans.png";
+
+const solutionLinks = [
+  { label: "For Employers", to: "/#how-it-works" },
+  { label: "For Interviewers", to: "/#how-it-works" },
+  { label: "For Candidates", to: "/#how-it-works" },
+  { label: "Enterprise Solutions", to: "/contact" },
+  { label: "Pricing Plans", to: "/#pricing" },
+];
+
+const companyLinks = [
+  { label: "About Us", to: "/about" },
+  { label: "Careers", to: "/careers" },
+  { label: "Blog & News", to: "/blog" },
+  { label: "FAQ", to: "/faq" },
+  { label: "Contact Us", to: "/contact" },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -15,11 +32,11 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
           {/* Brand Info */}
           <div className="space-y-8">
-            <div className="flex items-center gap-3 group cursor-pointer">
+            <Link to="/" className="flex items-center gap-3 group cursor-pointer w-fit">
               <span className="text-2xl font-black tracking-tighter font-heading text-foreground group-hover:text-primary transition-colors">
                 <img src={logo} alt="Logo" className="iami-logo-footer" />
               </span>
-            </div>
+            </Link>
             <p className="text-muted-foreground leading-relaxed max-w-xs text-base font-medium opacity-80">
               The world's leading interview-as-a-service platform. We help companies hire better through expert-led technical assessments.
             </p>
@@ -41,11 +58,11 @@ const Footer = () => {
           <div>
             <h4 className="text-sm font-black mb-8 text-foreground uppercase tracking-[0.2em] font-heading opacity-60">Solutions</h4>
             <ul className="space-y-4 text-muted-foreground text-base">
-              {["For Employers", "For Interviewers", "For Candidates", "Enterprise Solutions", "Pricing Plans"].map((link) => (
-                <li key={link}>
-                  <a href="#" className="hover:text-primary transition-all hover:translate-x-1 inline-block font-bold">
-                    {link}
-                  </a>
+              {solutionLinks.map((link) => (
+                <li key={link.label}>
+                  <Link to={link.to} className="hover:text-primary transition-all hover:translate-x-1 inline-block font-bold">
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -55,11 +72,11 @@ const Footer = () => {
           <div>
             <h4 className="text-sm font-black mb-8 text-foreground uppercase tracking-[0.2em] font-heading opacity-60">Company</h4>
             <ul className="space-y-4 text-muted-foreground text-base">
-              {["About Us", "Our Experts", "Careers", "Blog & News", "Contact Us"].map((link) => (
-                <li key={link}>
-                  <a href="#" className="hover:text-primary transition-all hover:translate-x-1 inline-block font-bold">
-                    {link}
-                  </a>
+              {companyLinks.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="hover:text-primary transition-all hover:translate-x-1 inline-block font-bold">
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -75,17 +92,16 @@ const Footer = () => {
                 </div>
                 <span className="font-bold">hello@iaminterviewed.com</span>
               </li>
-              <li className="flex items-center gap-4 group">
-                <div className="w-8 h-8 rounded-lg bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <span className="font-bold">+1 (555) 000-0000</span>
-              </li>
-              <li className="flex items-center gap-4 group">
-                <div className="w-8 h-8 rounded-lg bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+              <li className="flex items-start gap-4 group">
+                <div className="w-8 h-8 shrink-0 mt-0.5 rounded-lg bg-primary/5 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors">
                   <MapPin className="w-4 h-4" />
                 </div>
-                <span className="font-bold">123 Tech Plaza, Silicon Valley, CA</span>
+                <span className="font-bold leading-relaxed">
+                  #226, 10 M,<br />
+                  100 Ft Road, HRBR Layout,<br />
+                  Block 1, Kalyan Nagar,<br />
+                  Bangalore - 560 043. India.
+                </span>
               </li>
             </ul>
           </div>
@@ -94,9 +110,9 @@ const Footer = () => {
         <div className="pt-12 border-t border-border/40 flex flex-col md:flex-row justify-between items-center gap-8 text-sm text-muted-foreground font-bold">
           <p>© {currentYear} IamInterviewed. All rights reserved.</p>
           <div className="flex gap-10">
-            <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-foreground transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-foreground transition-colors">Cookie Policy</a>
+            <Link to="/privacy-policy" className="hover:text-foreground transition-colors">Privacy Policy</Link>
+            <Link to="/terms-of-service" className="hover:text-foreground transition-colors">Terms of Service</Link>
+            <Link to="/cookie-policy" className="hover:text-foreground transition-colors">Cookie Policy</Link>
           </div>
         </div>
       </div>

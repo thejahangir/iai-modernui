@@ -32,6 +32,7 @@ const Navbar = () => {
             <div className="flex-shrink-0 flex items-center">
               <motion.div 
                 whileHover={{ scale: 1.05 }}
+                onClick={() => navigate('/')}
                 className="flex items-center gap-2 cursor-pointer"
               >
                 <img src={logo} alt="Logo" className="iami-logo" />
@@ -63,16 +64,16 @@ const Navbar = () => {
                   </NavigationMenuItem>
                   <NavigationMenuItem>
                     <NavigationMenuLink 
-                      className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-primary/5 font-bold px-5 h-10 rounded-xl transition-colors")} 
-                      href="#how-it-works"
+                      className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-primary/5 font-bold px-5 h-10 rounded-xl transition-colors cursor-pointer")} 
+                      onClick={() => navigate('/#how-it-works')}
                     >
                       How it Works
                     </NavigationMenuLink>
                   </NavigationMenuItem>
                   <NavigationMenuItem>
                     <NavigationMenuLink 
-                      className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-primary/5 font-bold px-5 h-10 rounded-xl transition-colors")} 
-                      href="#pricing"
+                      className={cn(navigationMenuTriggerStyle(), "bg-transparent hover:bg-primary/5 font-bold px-5 h-10 rounded-xl transition-colors cursor-pointer")} 
+                      onClick={() => navigate('/#pricing')}
                     >
                       Pricing
                     </NavigationMenuLink>
